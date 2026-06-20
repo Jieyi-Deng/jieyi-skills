@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>__PAGE_TITLE__</title>
+<style>
+  :root {
+    /* Claude Design palette — warm cream + coral, editorial */
+    --bg: #F5F1E8;
+    --bg-elev: #FBF7EC;
+    --bg-soft: #ECE5D2;
+    --bg-deep: #E6DEC5;
+    --fg: #1F1E1B;
+    --fg-soft: #4A463E;
+    --fg-muted: #8A8275;
+    --accent: #C15F3C;
+    --accent-hover: #A84E2D;
+    --accent-soft: #F1DDD0;
+    --accent-faint: #F7E9DE;
+    --success: #6B8E5A;
+    --warning: #C99240;
+    --border: #DBD2BC;
+    --border-soft: #E8E0C9;
+    --code-bg: #ECE5D2;
+    --shadow-soft: 0 1px 0 rgba(31, 30, 27, 0.04);
+    --shadow-card: 0 1px 0 rgba(31, 30, 27, 0.04), 0 6px 16px rgba(31, 30, 27, 0.04);
+    --radius-sm: 6px;
+    --radius: 10px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+    --font-serif: ui-serif, "Charter", "Iowan Old Style", "Iowan Old Style W01", "Iowan Old Style W02", Georgia, Cambria, "Times New Roman", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  [data-theme="dark"] {
+    --bg: #1B1A17;
+    --bg-elev: #232220;
+    --bg-soft: #2B2A26;
+    --bg-deep: #34322D;
+    --fg: #EDE7D8;
+    --fg-soft: #BAB3A0;
+    --fg-muted: #7F7A6B;
+    --accent: #E58E6C;
+    --accent-hover: #F0A180;
+    --accent-soft: #4A2C1F;
+    --accent-faint: #392319;
+    --success: #8DA974;
+    --warning: #D9A857;
+    --border: #3A372F;
+    --border-soft: #2F2C26;
+    --code-bg: #2B2A26;
+    --shadow-soft: 0 1px 0 rgba(0, 0, 0, 0.25);
+    --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.25), 0 6px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--fg);
+    background: var(--bg);
+    line-height: 1.65;
+    font-size: 16px;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Headings — serif for editorial feel */
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    color: var(--fg);
+    letter-spacing: -0.01em;
+  }
+  h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.15; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2rem; }
+  h3 { font-size: 1.15rem; line-height: 1.35; }
+  h4, h5, h6 { font-family: var(--font-sans); font-weight: 600; }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    text-decoration-skip-ink: auto;
+    transition: color 0.15s ease;
+  }
+  a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  code, pre {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+  }
+  code {
+    background: var(--code-bg);
+    color: var(--fg-soft);
+    padding: 0.12em 0.4em;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  pre {
+    background: var(--code-bg);
+    padding: 1em 1.2em;
+    border-radius: var(--radius);
+    overflow-x: auto;
+    border: 1px solid var(--border-soft);
+  }
+  pre code { background: transparent; padding: 0; color: var(--fg); }
+
+  blockquote {
+    border-left: 3px solid var(--accent);
+    margin: 1.2em 0;
+    padding: 0.3em 1.2em;
+    color: var(--fg-soft);
+    font-style: italic;
+    font-family: var(--font-serif);
+    font-size: 1.02em;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1.4em 0;
+    font-size: 0.94em;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border-soft);
+    padding: 0.7em 1em;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    font-weight: 600;
+    color: var(--fg);
+    background: var(--bg-soft);
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--border-soft);
+    margin: 2.5em 0;
+  }
+
+  ul, ol { padding-left: 1.5em; line-height: 1.7; }
+  li { margin: 0.25em 0; }
+
+  /* App layout */
+  .app {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  aside.sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--bg);
+    border-right: 1px solid var(--border-soft);
+    padding: 2rem 1.5rem;
+  }
+  aside.sidebar::-webkit-scrollbar { width: 6px; }
+  aside.sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--fg-muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 1.5rem;
+  }
+  .brand-dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-faint);
+  }
+  .sidebar-title {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    line-height: 1.3;
+    font-weight: 500;
+    color: var(--fg);
+    margin: 0 0 0.35rem;
+  }
+  .sidebar-sub {
+    font-size: 0.84rem;
+    color: var(--fg-muted);
+    margin-bottom: 1.5rem;
+  }
+  aside.sidebar h2 {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fg-muted);
+    margin: 1.5rem 0 0.5rem;
+  }
+  aside.sidebar h2:first-of-type { margin-top: 0.5rem; }
+  aside.sidebar a.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.42rem 0.7rem;
+    margin: 0.1rem -0.4rem;
+    border-radius: var(--radius-sm);
+    color: var(--fg-soft);
+    font-size: 0.92rem;
+    line-height: 1.4;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  aside.sidebar a.nav-link:hover {
+    background: var(--bg-soft);
+    color: var(--fg);
+    text-decoration: none;
+  }
+  aside.sidebar a.nav-link.active {
+    background: var(--accent-faint);
+    color: var(--accent);
+    font-weight: 500;
+  }
+  aside.sidebar a.nav-link.active::before {
+    content: "";
+    width: 3px;
+    height: 1em;
+    background: var(--accent);
+    border-radius: 999px;
+    margin-right: 0.1rem;
+    margin-left: -0.3rem;
+  }
+  #side-notes a.nav-link { padding-left: 0.7rem; }
+
+  /* Main */
+  main {
+    padding: 2.5rem clamp(1.5rem, 4vw, 4rem) 5rem;
+    max-width: 1100px;
+  }
+
+  /* Header */
+  header.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .page-eyebrow {
+    color: var(--fg-muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .page-eyebrow::before {
+    content: "";
+    width: 18px; height: 1px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  .page-summary {
+    color: var(--fg-soft);
+    font-size: 1.05rem;
+    max-width: 68ch;
+    margin-top: 0.6rem;
+    font-family: var(--font-serif);
+    line-height: 1.55;
+  }
+
+  .toolbar-buttons { display: flex; gap: 0.4rem; flex-shrink: 0; }
+
+  .btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--fg-soft);
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    font-size: 0.86rem;
+    font-family: inherit;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .btn:hover {
+    color: var(--fg);
+    border-color: var(--fg-muted);
+    background: var(--bg-elev);
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: #FBF7EC;
+    border-color: var(--accent);
+  }
+  .btn.primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #FBF7EC;
+  }
+  .btn.ghost {
+    border-color: transparent;
+    color: var(--fg-muted);
+  }
+  .btn.ghost:hover { background: var(--bg-soft); color: var(--fg); }
+
+  /* Tabs */
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin: 1.75rem 0 1.25rem;
+    padding: 0.3rem;
+    background: var(--bg-soft);
+    border-radius: var(--radius-pill);
+    width: fit-content;
+    position: sticky;
+    top: 1rem;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-soft);
+  }
+  nav.tabs button {
+    background: transparent;
+    border: none;
+    color: var(--fg-soft);
+    font-size: 0.88rem;
+    padding: 0.45rem 0.95rem;
+    cursor: pointer;
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    line-height: 1;
+  }
+  nav.tabs button:hover { color: var(--fg); }
+  nav.tabs button.active {
+    background: var(--bg-elev);
+    color: var(--accent);
+    box-shadow: var(--shadow-soft);
+  }
+  nav.tabs .count {
+    display: inline-block;
+    font-size: 0.74rem;
+    background: var(--bg-deep);
+    color: var(--fg-muted);
+    padding: 0.08em 0.55em;
+    border-radius: 999px;
+    font-weight: 600;
+    min-width: 1.3em;
+    text-align: center;
+  }
+  nav.tabs button.active .count {
+    background: var(--accent-faint);
+    color: var(--accent);
+  }
+
+  /* Toolbar (search + clear) */
+  .toolbar {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .search-wrap {
+    flex: 1 1 280px;
+    position: relative;
+  }
+  .search-wrap::before {
+    content: "";
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A8275' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line></svg>") no-repeat center;
+  }
+  .search-input {
+    width: 100%;
+    padding: 0.65rem 1rem 0.65rem 2.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    font-size: 0.95rem;
+    background: var(--bg-elev);
+    color: var(--fg);
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .search-input::placeholder { color: var(--fg-muted); }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-faint);
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 1.5rem;
+  }
+  .chip {
+    background: var(--bg-soft);
+    color: var(--fg-soft);
+    border: 1px solid transparent;
+    padding: 0.28rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    line-height: 1.2;
+  }
+  .chip:hover {
+    background: var(--bg-deep);
+    color: var(--fg);
+  }
+  .chip.active {
+    background: var(--accent);
+    color: #FBF7EC;
+    border-color: var(--accent);
+  }
+  .chip.static { cursor: default; }
+  .chip.static:hover { background: var(--bg-soft); color: var(--fg-soft); }
+
+  /* Overview stats */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--border-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin: 1rem 0 2.5rem;
+  }
+  .stat {
+    background: var(--bg-elev);
+    padding: 1.4rem 1.2rem;
+  }
+  .stat .num {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--fg);
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+  }
+  .stat .label {
+    font-size: 0.74rem;
+    color: var(--fg-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    margin-bottom: 0.9rem;
+    overflow: hidden;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover { border-color: var(--border); }
+  .card-head {
+    padding: 1.1rem 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  .card-head:hover { background: var(--bg-soft); }
+  .card-head h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.35;
+    flex: 1;
+    color: var(--fg);
+  }
+  .card-head .meta {
+    color: var(--fg-muted);
+    font-size: 0.78rem;
+    text-align: right;
+    flex-shrink: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .card-head .meta .badge {
+    display: inline-block;
+    background: var(--bg-soft);
+    color: var(--fg-soft);
+    padding: 0.2em 0.6em;
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+  .card-body {
+    padding: 0.4rem 1.4rem 1.4rem;
+    border-top: 1px solid var(--border-soft);
+    color: var(--fg-soft);
+  }
+  .card-body h1, .card-body h2, .card-body h3 { color: var(--fg); }
+  .card-body h2 { font-size: 1.2rem; margin-top: 1.5rem; }
+  .card-body h3 { font-size: 1.05rem; margin-top: 1.3rem; }
+  .card-body p { color: var(--fg); margin: 0.8em 0; }
+  .card-body p, .card-body ul, .card-body ol { color: var(--fg); }
+  .card-body > *:first-child { margin-top: 1rem; }
+  .card.collapsed .card-body { display: none; }
+  .toggle-icon {
+    color: var(--fg-muted);
+    font-size: 0.78rem;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+    margin-top: 0.25em;
+  }
+  .card.collapsed .toggle-icon::before { content: "+"; font-size: 1.1rem; }
+  .card:not(.collapsed) .toggle-icon::before { content: "−"; font-size: 1.1rem; }
+
+  .card-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 1.2rem; }
+  .card-tags .tag {
+    background: var(--bg-soft);
+    color: var(--fg-muted);
+    font-size: 0.72rem;
+    padding: 0.18em 0.65em;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+  }
+
+  .source-ref {
+    margin-top: 1.4rem;
+    padding: 0.9rem 1rem;
+    background: var(--bg-soft);
+    border-radius: var(--radius);
+    border-left: 2px solid var(--accent);
+    font-size: 0.84rem;
+    color: var(--fg-soft);
+  }
+  .source-ref .source-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fg-muted);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .source-ref code {
+    background: transparent;
+    color: var(--fg-muted);
+    font-size: 0.82rem;
+    padding: 0;
+  }
+  .source-ref ul {
+    padding-left: 1.1rem;
+    margin: 0.3rem 0 0;
+    font-size: 0.82rem;
+  }
+  .source-ref li { margin: 0.15rem 0; }
+
+  /* Empty states */
+  .empty {
+    color: var(--fg-soft);
+    background: var(--bg-elev);
+    padding: 1.5rem 1.6rem;
+    border-radius: var(--radius-lg);
+    border: 1px dashed var(--border);
+    font-size: 0.95rem;
+    text-align: center;
+  }
+  .empty strong {
+    display: block;
+    color: var(--fg);
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+  }
+
+  /* Tab panels */
+  section.tab-panel { display: none; animation: fadeIn 0.2s ease-out; }
+  section.tab-panel.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .panel-intro {
+    color: var(--fg-soft);
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    margin: 0 0 1.5rem;
+    max-width: 65ch;
+    line-height: 1.55;
+  }
+  .note-section { margin: 1rem 0; }
+  .note-section h3 {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    margin: 1.4rem 0 0.5rem;
+    color: var(--fg);
+  }
+
+  /* Flashcards */
+  .flashcard-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0 2rem;
+  }
+  .flashcard {
+    width: 100%;
+    max-width: 680px;
+    min-height: 320px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 2.2rem 2.4rem;
+    margin: 1rem 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  .flashcard:hover { border-color: var(--border); box-shadow: var(--shadow-card); }
+  .flashcard .kind-label {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fg-muted);
+    font-weight: 600;
+  }
+  .flashcard .front {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 1.4;
+    color: var(--fg);
+  }
+  .flashcard .back {
+    color: var(--fg-soft);
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-soft);
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+  .flashcard .back > *:first-child { margin-top: 0; }
+  .flashcard .back.hidden { display: none; }
+  .flashcard .source-ref { background: transparent; padding: 0.6rem 0 0; border-left: none; border-top: 1px dashed var(--border-soft); border-radius: 0; }
+  .flashcard.known { border-color: var(--success); }
+  .flashcard.known .kind-label { color: var(--success); }
+  .flashcard.unknown { border-color: var(--warning); }
+  .flashcard.unknown .kind-label { color: var(--warning); }
+
+  .flashcard-controls {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+  .flashcard-progress {
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+    margin: 0.2rem 0 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+  .flashcard-summary {
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+    margin-top: 1.2rem;
+    text-align: center;
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .flashcard-summary span strong { color: var(--fg); font-weight: 600; }
+  .keyboard-hint {
+    margin-top: 1.5rem;
+    color: var(--fg-muted);
+    font-size: 0.78rem;
+    text-align: center;
+  }
+  .keyboard-hint kbd {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.08em 0.45em;
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+    color: var(--fg-soft);
+    margin: 0 0.15em;
+  }
+
+  /* Tag-filter block (Notes tab only) */
+  .tag-filter-block {
+    background: var(--bg-elev);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+  .tag-filter-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fg-muted);
+    margin-bottom: 0.5rem;
+  }
+  .tag-filter-block .chip-row { margin-bottom: 0; }
+
+  /* Graph view (Connections tab) */
+  .graph-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.78rem;
+    color: var(--fg-muted);
+  }
+  .graph-legend .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    line-height: 1;
+  }
+  .graph-legend .legend-sep {
+    width: 1px;
+    height: 0.95rem;
+    background: var(--border);
+    display: inline-block;
+  }
+  .graph-legend .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .graph-legend .legend-line {
+    width: 18px;
+    height: 0;
+    border-top: 2px solid var(--accent);
+    display: inline-block;
+  }
+  .graph-legend .legend-line.legend-related { border-top-style: dashed; }
+  .graph-legend .legend-class    { background: #6B8E5A; }
+  .graph-legend .legend-concept  { background: var(--accent); }
+  .graph-legend .legend-project  { background: #C99240; }
+  .graph-legend .legend-source   { background: #7C7CB0; }
+  .graph-legend .legend-question { background: #B07A9B; }
+  .graph-legend .legend-note     { background: var(--fg-muted); }
+
+  .graph-wrap {
+    position: relative;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+  }
+  #graph-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-height: 560px;
+    background:
+      radial-gradient(circle at 50% 50%, var(--bg-elev) 0%, var(--bg-elev) 60%, var(--bg-soft) 100%);
+  }
+  .graph-empty {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: var(--fg-muted);
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    text-align: center;
+    padding: 1rem 2rem;
+  }
+  .graph-empty.show { display: flex; }
+
+  /* SVG node + edge styles */
+  #graph-svg .edge {
+    stroke: var(--border);
+    stroke-width: 1.2;
+    opacity: 0.55;
+    transition: opacity 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease;
+    pointer-events: none;
+  }
+  #graph-svg .edge.edge-related { stroke-dasharray: 4 3; }
+  #graph-svg .edge.active {
+    stroke: var(--accent);
+    opacity: 1;
+    stroke-width: 1.8;
+  }
+  #graph-svg .edge.dim { opacity: 0.1; }
+
+  #graph-svg .node {
+    transition: opacity 0.15s ease;
+  }
+  #graph-svg .node circle {
+    stroke: var(--bg-elev);
+    stroke-width: 2;
+    transition: stroke-width 0.15s ease, r 0.15s ease;
+  }
+  #graph-svg .node.node-class    circle { fill: #6B8E5A; }
+  #graph-svg .node.node-concept  circle { fill: var(--accent); }
+  #graph-svg .node.node-entity   circle { fill: var(--accent-hover); }
+  #graph-svg .node.node-project  circle { fill: #C99240; }
+  #graph-svg .node.node-source   circle { fill: #7C7CB0; }
+  #graph-svg .node.node-question circle { fill: #B07A9B; }
+  #graph-svg .node.node-note     circle { fill: var(--fg-muted); }
+  #graph-svg .node.node-permanent circle { fill: var(--fg-soft); }
+  #graph-svg .node.node-area     circle { fill: var(--fg-soft); }
+  #graph-svg .node:hover circle,
+  #graph-svg .node.hover circle {
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+  #graph-svg .node.dim { opacity: 0.18; }
+  #graph-svg .node .node-label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    fill: var(--fg-soft);
+    paint-order: stroke;
+    stroke: var(--bg-elev);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    pointer-events: none;
+    user-select: none;
+  }
+  #graph-svg .node.hover .node-label,
+  #graph-svg .node:hover .node-label {
+    fill: var(--fg);
+    font-weight: 600;
+  }
+  #graph-svg .node.clickable { cursor: pointer; }
+  .graph-hint {
+    margin-top: 0.75rem;
+    color: var(--fg-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    min-height: 1.3em;
+  }
+  .graph-hint .gh-title { color: var(--fg); font-weight: 500; }
+  .graph-hint .gh-path { font-family: var(--font-mono); font-size: 0.78rem; }
+
+  /* Footer */
+  footer.gen-footer {
+    margin-top: 5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-soft);
+    color: var(--fg-muted);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+  footer.gen-footer .gen-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  footer.gen-footer code {
+    background: transparent;
+    color: var(--fg-muted);
+    padding: 0;
+  }
+
+  /* Section heading on overview */
+  .section-heading {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--fg);
+    margin: 2rem 0 1rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .section-heading .accent-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border-soft);
+  }
+  .section-heading .count-pill {
+    color: var(--fg-muted);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; }
+    aside.sidebar {
+      position: static;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 1.5rem 1.2rem;
+    }
+    main { padding: 1.5rem 1.2rem 3rem; }
+    header.page-header { flex-direction: column; }
+    nav.tabs { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+    .flashcard { padding: 1.5rem 1.3rem; min-height: 240px; }
+    .flashcard .front { font-size: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Study Guide</span>
+    </div>
+    <div class="sidebar-title" id="side-title"></div>
+    <div class="sidebar-sub" id="side-sub"></div>
+
+    <h2>Sections</h2>
+    <a class="nav-link active" data-tab="overview" href="#" onclick="selectTab('overview', event)">Overview</a>
+    <a class="nav-link" data-tab="concepts" href="#" onclick="selectTab('concepts', event)">Concepts</a>
+    <a class="nav-link" data-tab="notes" href="#" onclick="selectTab('notes', event)">Notes</a>
+    <a class="nav-link" data-tab="questions" href="#" onclick="selectTab('questions', event)">Questions</a>
+    <a class="nav-link" data-tab="study" href="#" onclick="selectTab('study', event)">Study mode</a>
+    <a class="nav-link" data-tab="connections" href="#" onclick="selectTab('connections', event)">Connections</a>
+
+    <h2>Source notes</h2>
+    <div id="side-notes"></div>
+  </aside>
+
+  <main>
+    <header class="page-header">
+      <div>
+        <div class="page-eyebrow">Interactive study guide</div>
+        <h1 id="page-title"></h1>
+        <div class="page-summary" id="page-summary"></div>
+      </div>
+      <div class="toolbar-buttons">
+        <button class="btn ghost" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme">Theme</button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="active" data-tab="overview" onclick="selectTab('overview')">Overview</button>
+      <button data-tab="concepts" onclick="selectTab('concepts')">Concepts <span class="count" id="count-concepts">0</span></button>
+      <button data-tab="notes" onclick="selectTab('notes')">Notes <span class="count" id="count-notes">0</span></button>
+      <button data-tab="questions" onclick="selectTab('questions')">Questions <span class="count" id="count-questions">0</span></button>
+      <button data-tab="study" onclick="selectTab('study')">Study <span class="count" id="count-study">0</span></button>
+      <button data-tab="connections" onclick="selectTab('connections')">Connections <span class="count" id="count-connections">0</span></button>
+    </nav>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input type="search" class="search-input" id="search" placeholder="Search concepts, notes, questions…" oninput="onSearchInput()">
+      </div>
+      <button class="btn ghost" onclick="clearFilters()">Clear filters</button>
+    </div>
+
+    <section class="tab-panel active" id="tab-overview">
+      <div class="stats-grid" id="stats-grid"></div>
+
+      <div class="section-heading">Type breakdown <span class="accent-rule"></span></div>
+      <div class="chip-row" id="type-chips"></div>
+
+      <div class="section-heading">Source notes <span class="count-pill" id="overview-notes-count"></span> <span class="accent-rule"></span></div>
+      <div id="overview-notes"></div>
+    </section>
+
+    <section class="tab-panel" id="tab-concepts">
+      <p class="panel-intro">Concepts and entities extracted from processed wiki notes. Each card links back to its source — click to expand the full definition.</p>
+      <div id="concepts-list"></div>
+    </section>
+
+    <section class="tab-panel" id="tab-notes">
+      <p class="panel-intro">Full text of each processed note, organized by heading. Filter by YAML <code>tags</code> or use the search bar above.</p>
+      <div class="tag-filter-block" id="tag-filter-block">
+        <div class="tag-filter-label">Tags</div>
+        <div class="chip-row" id="tag-filter"></div>
+      </div>
+      <div id="notes-list"></div>
+    </section>
+
+    <section class="tab-panel" id="tab-questions">
+      <p class="panel-intro">Questions worth thinking about, surfaced from question-type notes and from "Discussion Questions" sections.</p>
+      <div id="questions-list"></div>
+    </section>
+
+    <section class="tab-panel" id="tab-study">
+      <p class="panel-intro">Flashcards generated from concept summaries, definitions, and answered questions. Your progress is saved locally on this device.</p>
+      <div class="flashcard-stage">
+        <div class="flashcard-progress" id="flash-progress"></div>
+        <div class="flashcard collapsed" id="flashcard" onclick="flipCard()">
+          <div class="kind-label" id="flash-kind"></div>
+          <div class="front" id="flash-front">No flashcards available.</div>
+          <div class="back hidden" id="flash-back"></div>
+        </div>
+        <div class="flashcard-controls">
+          <button class="btn" onclick="prevCard()">← Prev</button>
+          <button class="btn primary" onclick="flipCard()">Flip</button>
+          <button class="btn" onclick="markCard('unknown')">Still learning</button>
+          <button class="btn" onclick="markCard('known')">I know this ✓</button>
+          <button class="btn" onclick="nextCard()">Next →</button>
+        </div>
+        <div class="flashcard-controls" style="margin-top: 0.4rem;">
+          <button class="btn ghost" onclick="shuffleCards()">Shuffle</button>
+          <button class="btn ghost" onclick="resetStudy()">Reset progress</button>
+        </div>
+        <div class="flashcard-summary" id="flash-summary"></div>
+        <div class="keyboard-hint">
+          <kbd>Space</kbd> to flip · <kbd>←</kbd> <kbd>→</kbd> to navigate · <kbd>1</kbd> still learning · <kbd>2</kbd> known
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-connections">
+      <p class="panel-intro">Knowledge graph of this corpus. Each node is a processed wiki note; edges are wikilinks (solid) or frontmatter <code>related</code> references (dashed). Click a node to open the note on GitHub.</p>
+      <div class="graph-toolbar">
+        <div class="graph-legend">
+          <span class="legend-item"><span class="legend-dot legend-class"></span>class</span>
+          <span class="legend-item"><span class="legend-dot legend-concept"></span>concept</span>
+          <span class="legend-item"><span class="legend-dot legend-project"></span>project</span>
+          <span class="legend-item"><span class="legend-dot legend-source"></span>source</span>
+          <span class="legend-item"><span class="legend-dot legend-question"></span>question</span>
+          <span class="legend-item"><span class="legend-dot legend-note"></span>other</span>
+          <span class="legend-sep"></span>
+          <span class="legend-item"><span class="legend-line legend-wikilink"></span>wikilink</span>
+          <span class="legend-item"><span class="legend-line legend-related"></span>related</span>
+        </div>
+        <button class="btn ghost" onclick="renderGraph(true)" title="Recompute layout">Re-layout</button>
+      </div>
+      <div class="graph-wrap">
+        <svg id="graph-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" aria-label="Knowledge graph"></svg>
+        <div class="graph-empty" id="graph-empty"></div>
+      </div>
+      <div class="graph-hint" id="graph-hint">Hover a node to focus its neighbors · Click to open the note on GitHub.</div>
+    </section>
+
+    <footer class="gen-footer">
+      <div class="gen-row">
+        <span>Generated <span id="gen-time"></span></span>
+        <span>·</span>
+        <span><span id="gen-source-count"></span> processed notes</span>
+      </div>
+      <div class="gen-row" style="margin-top: 0.3rem;">
+        Built with the <code>interactive-html-from-notes</code> skill for the llm-wiki-vault.
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script>
+const DATA = __DATA__;
+
+const STATE = {
+  tab: 'overview',
+  search: '',
+  activeTags: new Set(),
+  cardIndex: 0,
+  cardOrder: [],
+  cardShown: 'front',
+  pageKey: 'iwv:' + (DATA.page_title || 'study') + ':' + (DATA.generated_at || ''),
+};
+
+function $(id) { return document.getElementById(id); }
+function el(tag, attrs, ...children) {
+  const e = document.createElement(tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') e.className = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k.startsWith('on') && typeof v === 'function') e[k.toLowerCase()] = v;
+      else e.setAttribute(k, v);
+    }
+  }
+  for (const c of children) {
+    if (c == null) continue;
+    if (typeof c === 'string') e.appendChild(document.createTextNode(c));
+    else e.appendChild(c);
+  }
+  return e;
+}
+
+// ---------- header / sidebar ----------
+function renderHeader() {
+  $('page-title').textContent = DATA.page_title;
+  $('page-summary').textContent = DATA.page_summary;
+  $('side-title').textContent = DATA.page_title;
+  const conceptCount = DATA.stats.concepts + DATA.stats.entities;
+  $('side-sub').textContent = `${DATA.stats.notes} note${DATA.stats.notes === 1 ? '' : 's'} · ${conceptCount} concept${conceptCount === 1 ? '' : 's'} · ${DATA.stats.flashcards} flashcard${DATA.stats.flashcards === 1 ? '' : 's'}`;
+  $('gen-time').textContent = DATA.generated_at;
+  $('gen-source-count').textContent = DATA.stats.notes;
+  $('count-concepts').textContent = DATA.concepts.length;
+  $('count-notes').textContent = DATA.notes.length;
+  $('count-questions').textContent = DATA.questions.length;
+  $('count-study').textContent = DATA.flashcards.length;
+  $('count-connections').textContent = (DATA.graph && DATA.graph.edges) ? DATA.graph.edges.length : 0;
+  $('overview-notes-count').textContent = DATA.notes.length;
+}
+
+function renderSidebarNotes() {
+  const host = $('side-notes');
+  host.innerHTML = '';
+  for (const n of DATA.notes) {
+    const link = el('a', {
+      class: 'nav-link',
+      href: '#' + n.anchor,
+      onclick: (e) => {
+        e.preventDefault();
+        selectTab('notes');
+        setTimeout(() => {
+          const t = document.getElementById(n.anchor);
+          if (t) t.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }, 60);
+      }
+    }, n.title);
+    host.appendChild(link);
+  }
+}
+
+// ---------- tabs ----------
+function selectTab(tab, evt) {
+  if (evt) evt.preventDefault();
+  STATE.tab = tab;
+  for (const p of document.querySelectorAll('.tab-panel')) p.classList.remove('active');
+  for (const b of document.querySelectorAll('nav.tabs button')) b.classList.toggle('active', b.dataset.tab === tab);
+  for (const a of document.querySelectorAll('aside.sidebar a.nav-link[data-tab]')) a.classList.toggle('active', a.dataset.tab === tab);
+  const panel = document.getElementById('tab-' + tab);
+  if (panel) panel.classList.add('active');
+  // Lazy-render the graph once the user first visits Connections (SVG fits
+  // its container by viewBox, so layout is fine even while hidden, but we
+  // only spend the simulation budget when needed).
+  if (tab === 'connections') renderGraph();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ---------- overview ----------
+function renderOverview() {
+  const grid = $('stats-grid');
+  grid.innerHTML = '';
+  const stats = [
+    ['Source notes', DATA.stats.notes],
+    ['Concepts', DATA.stats.concepts],
+    ['Entities', DATA.stats.entities],
+    ['Questions', DATA.stats.questions],
+    ['Flashcards', DATA.stats.flashcards],
+    ['Tags', DATA.stats.tags],
+  ];
+  for (const [label, num] of stats) {
+    grid.appendChild(el('div', {class: 'stat'},
+      el('div', {class: 'num'}, String(num)),
+      el('div', {class: 'label'}, label)
+    ));
+  }
+
+  const tc = $('type-chips');
+  tc.innerHTML = '';
+  if (DATA.type_breakdown.length === 0) {
+    tc.appendChild(el('div', {class: 'empty'}, 'No type metadata.'));
+  } else {
+    for (const t of DATA.type_breakdown) {
+      tc.appendChild(el('span', {class: 'chip static'}, `${t.type} · ${t.count}`));
+    }
+  }
+
+  const list = $('overview-notes');
+  list.innerHTML = '';
+  for (const n of DATA.notes) {
+    const card = el('div', {class: 'card collapsed'});
+    const head = el('div', {class: 'card-head', onclick: (e) => toggleCard(e.currentTarget)},
+      el('h3', null, n.title),
+      el('div', {class: 'meta'},
+        n.frontmatter.type ? el('div', null, el('span', {class: 'badge'}, n.frontmatter.type)) : null,
+        n.frontmatter.updated ? el('div', {style: 'margin-top: 0.4em;'}, n.frontmatter.updated) : null,
+      ),
+      el('span', {class: 'toggle-icon'}),
+    );
+    const body = el('div', {class: 'card-body'});
+    if (n.summary_html) body.appendChild(el('div', {html: n.summary_html}));
+    body.appendChild(renderSourceRef(n));
+    body.appendChild(el('div', {style: 'margin-top: 1rem;'},
+      el('a', {
+        href: '#' + n.anchor,
+        onclick: (e) => {
+          e.preventDefault();
+          selectTab('notes');
+          setTimeout(() => {
+            const t = document.getElementById(n.anchor);
+            if (t) t.scrollIntoView({behavior: 'smooth', block: 'start'});
+          }, 60);
+        }
+      }, 'Open full note →')
+    ));
+    card.append(head, body);
+    list.appendChild(card);
+  }
+}
+
+function renderSourceRef(n) {
+  const wrap = el('div', {class: 'source-ref'});
+  wrap.appendChild(el('div', {class: 'source-label'}, 'Source'));
+  wrap.appendChild(el('div', null, n.title));
+  wrap.appendChild(el('div', {style: 'margin-top: 0.2rem;'}, el('code', null, n.rel_path)));
+  if (n.frontmatter.source_paths && n.frontmatter.source_paths.length) {
+    const ul = el('ul', null);
+    for (const sp of n.frontmatter.source_paths) ul.appendChild(el('li', null, el('code', null, sp)));
+    wrap.appendChild(el('div', {style: 'margin-top: 0.6rem; font-size: 0.78rem; color: var(--fg-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;'}, 'Raw sources'));
+    wrap.appendChild(ul);
+  }
+  if (n.frontmatter.source_urls && n.frontmatter.source_urls.length) {
+    const ul = el('ul', null);
+    for (const su of n.frontmatter.source_urls) {
+      const li = el('li', null);
+      li.appendChild(el('a', {href: su, target: '_blank', rel: 'noopener'}, su));
+      ul.appendChild(li);
+    }
+    wrap.appendChild(el('div', {style: 'margin-top: 0.6rem; font-size: 0.78rem; color: var(--fg-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;'}, 'Source URLs'));
+    wrap.appendChild(ul);
+  }
+  return wrap;
+}
+
+function toggleCard(headEl) {
+  const card = headEl.closest('.card');
+  if (card) card.classList.toggle('collapsed');
+}
+
+// ---------- concepts ----------
+function renderConcepts() {
+  const list = $('concepts-list');
+  list.innerHTML = '';
+  // Tag filter only applies to Notes — concepts use search-only.
+  const filtered = filterBySearch(DATA.concepts, (c) => [c.title, c.summary, ...c.tags].join(' '));
+  if (filtered.length === 0) {
+    list.appendChild(el('div', {class: 'empty'},
+      el('strong', null, 'No concepts match'),
+      DATA.concepts.length === 0 ? 'None of the processed notes have type concept_note or entity_note yet.' : 'Try clearing search or tag filters.'
+    ));
+    return;
+  }
+  for (const c of filtered) {
+    const card = el('div', {class: 'card'});
+    const head = el('div', {class: 'card-head', onclick: (e) => toggleCard(e.currentTarget)},
+      el('h3', null, c.title),
+      el('div', {class: 'meta'}, el('span', {class: 'badge'}, c.kind)),
+      el('span', {class: 'toggle-icon'}),
+    );
+    const body = el('div', {class: 'card-body'});
+    if (c.summary_html) body.appendChild(el('div', {html: c.summary_html}));
+    else body.appendChild(el('p', null, c.summary || '(No summary in source.)'));
+    if (c.tags && c.tags.length) {
+      const tags = el('div', {class: 'card-tags'});
+      for (const t of c.tags) tags.appendChild(el('span', {class: 'tag'}, t));
+      body.appendChild(tags);
+    }
+    const linkedNote = DATA.notes.find(n => n.id === c.source_note_id);
+    if (linkedNote) body.appendChild(renderSourceRef(linkedNote));
+    card.append(head, body);
+    list.appendChild(card);
+  }
+}
+
+// ---------- notes ----------
+function renderNotes() {
+  const list = $('notes-list');
+  list.innerHTML = '';
+  const filtered = filterByTagsAndSearch(
+    DATA.notes,
+    (n) => {
+      const sectionText = (n.sections || []).map(s => s.heading + ' ' + (s.body_html || '').replace(/<[^>]+>/g, ' ')).join(' ');
+      return [n.title, n.frontmatter.summary, sectionText, ...(n.frontmatter.tags || [])].join(' ');
+    },
+    (n) => n.frontmatter.tags || [],
+  );
+  if (filtered.length === 0) {
+    list.appendChild(el('div', {class: 'empty'},
+      el('strong', null, 'No notes match'),
+      'Try clearing search or tag filters.'
+    ));
+    return;
+  }
+  for (const n of filtered) {
+    const card = el('div', {class: 'card', id: n.anchor});
+    const head = el('div', {class: 'card-head', onclick: (e) => toggleCard(e.currentTarget)},
+      el('h3', null, n.title),
+      el('div', {class: 'meta'},
+        n.frontmatter.type ? el('div', null, el('span', {class: 'badge'}, n.frontmatter.type)) : null,
+        n.frontmatter.updated ? el('div', {style: 'margin-top: 0.4em;'}, n.frontmatter.updated) : null,
+      ),
+      el('span', {class: 'toggle-icon'}),
+    );
+    const body = el('div', {class: 'card-body'});
+    if (n.summary_html) body.appendChild(el('div', {html: n.summary_html}));
+    for (const s of n.sections) {
+      const sec = el('div', {class: 'note-section', id: n.anchor + '-' + s.anchor});
+      if (s.heading && s.heading !== 'Intro' && s.heading !== 'Body') {
+        sec.appendChild(el('h3', null, s.heading));
+      }
+      if (s.body_html) sec.appendChild(el('div', {html: s.body_html}));
+      body.appendChild(sec);
+    }
+    if (n.frontmatter.tags && n.frontmatter.tags.length) {
+      const tags = el('div', {class: 'card-tags'});
+      for (const t of n.frontmatter.tags) tags.appendChild(el('span', {class: 'tag'}, t));
+      body.appendChild(tags);
+    }
+    body.appendChild(renderSourceRef(n));
+    card.append(head, body);
+    list.appendChild(card);
+  }
+}
+
+// ---------- questions ----------
+function renderQuestions() {
+  const list = $('questions-list');
+  list.innerHTML = '';
+  // Tag filter only applies to Notes — questions use search-only.
+  const filtered = filterBySearch(DATA.questions, (q) => [q.question, q.answer_html.replace(/<[^>]+>/g, ' '), ...q.tags].join(' '));
+  if (filtered.length === 0) {
+    list.appendChild(el('div', {class: 'empty'},
+      el('strong', null, 'No questions match'),
+      DATA.questions.length === 0 ? 'No question_note types or "Questions" sections found in the processed notes.' : 'Try clearing search or tag filters.'
+    ));
+    return;
+  }
+  for (const q of filtered) {
+    const card = el('div', {class: 'card collapsed'});
+    const head = el('div', {class: 'card-head', onclick: (e) => toggleCard(e.currentTarget)},
+      el('h3', null, q.question),
+      el('div', {class: 'meta'}, el('span', {class: 'badge'}, q.answer_html ? 'has answer' : 'open')),
+      el('span', {class: 'toggle-icon'}),
+    );
+    const body = el('div', {class: 'card-body'});
+    if (q.answer_html) body.appendChild(el('div', {html: q.answer_html}));
+    else body.appendChild(el('p', {style: 'color: var(--fg-muted); font-style: italic;'}, 'No bundled answer — open the source note to think through it.'));
+    const linkedNote = DATA.notes.find(n => n.id === q.source_note_id);
+    if (linkedNote) body.appendChild(renderSourceRef(linkedNote));
+    card.append(head, body);
+    list.appendChild(card);
+  }
+}
+
+// ---------- graph (Connections tab) ----------
+const GRAPH_STATE = {
+  laid_out: false,
+  nodes: [],   // {id,label,kind,x,y,rel_path,github_url,degree}
+  edges: [],   // {from,to,kind}
+  svg_w: 960,
+  svg_h: 540,
+};
+
+function layoutGraph(force = false) {
+  if (GRAPH_STATE.laid_out && !force) return;
+  const src = DATA.graph || {nodes: [], edges: []};
+  const W = GRAPH_STATE.svg_w, H = GRAPH_STATE.svg_h;
+  const nodes = src.nodes.map(n => ({...n, vx: 0, vy: 0}));
+  const edges = src.edges.slice();
+
+  // Initial positions: sunflower / golden-angle distribution.
+  const cx = W / 2, cy = H / 2;
+  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+  // Tighter coordinate budget keeps the cluster centered without empty corners.
+  const usableR = Math.min(W, H) * 0.42;
+  for (let i = 0; i < nodes.length; i++) {
+    const t = (i + 0.5) / Math.max(1, nodes.length);
+    const r = usableR * Math.sqrt(t);
+    const a = i * goldenAngle;
+    nodes[i].x = cx + Math.cos(a) * r;
+    nodes[i].y = cy + Math.sin(a) * r;
+  }
+
+  const idx = new Map(nodes.map((n, i) => [n.id, i]));
+  const N = nodes.length;
+  // Build edge adjacency counts so we can scale repulsion per-node.
+  // In a dense graph, each spring pulls neighbors together; without
+  // enough counterforce the cluster collapses. We compensate by scaling
+  // repulsion with average degree.
+  const avgDeg = N > 0 ? (2 * edges.length) / N : 0;
+  // Target edge length — bigger when nodes are sparse, capped so the
+  // graph still fits in the viewport for big corpora.
+  const idealEdge = Math.min(210, Math.max(130, usableR / Math.max(1.2, Math.sqrt(N) * 0.9)));
+  // Repulsion coefficient: classic Eades-style choice scaled by degree so
+  // dense graphs do not implode into a single dot.
+  const repulsion = idealEdge * idealEdge * Math.max(0.25, Math.min(1.2, avgDeg * 0.18));
+  const springK = 0.025;
+  const iter = 420;
+  for (let step = 0; step < iter; step++) {
+    // Cooling: stronger early movement, fine-tuning late.
+    const alpha = Math.max(0.05, 1 - step / iter);
+    // Repulsion (all pairs)
+    for (let i = 0; i < N; i++) {
+      for (let j = i + 1; j < N; j++) {
+        const a = nodes[i], b = nodes[j];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        let d2 = dx * dx + dy * dy;
+        if (d2 < 0.5) { dx = (Math.random() - 0.5); dy = (Math.random() - 0.5); d2 = dx * dx + dy * dy + 0.01; }
+        const d = Math.sqrt(d2);
+        const force = repulsion / d2;
+        const fx = (dx / d) * force, fy = (dy / d) * force;
+        a.vx -= fx; a.vy -= fy;
+        b.vx += fx; b.vy += fy;
+      }
+    }
+    // Spring (edges) — log-style to soften the pull on very long edges.
+    for (const e of edges) {
+      const ai = idx.get(e.from), bi = idx.get(e.to);
+      if (ai == null || bi == null) continue;
+      const a = nodes[ai], b = nodes[bi];
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const d = Math.max(0.01, Math.sqrt(dx * dx + dy * dy));
+      const stretch = Math.log(Math.max(0.05, d / idealEdge));
+      const fmag = springK * stretch * idealEdge;
+      const fx = (dx / d) * fmag;
+      const fy = (dy / d) * fmag;
+      a.vx += fx; a.vy += fy;
+      b.vx -= fx; b.vy -= fy;
+    }
+    // Gentle center pull — enough to keep cluster centered, not enough
+    // to compress it.
+    for (const n of nodes) {
+      n.vx += (cx - n.x) * 0.012;
+      n.vy += (cy - n.y) * 0.012;
+    }
+    // Apply velocity with damping
+    const damp = 0.62;
+    for (const n of nodes) {
+      n.x += n.vx * alpha;
+      n.y += n.vy * alpha;
+      n.vx *= damp;
+      n.vy *= damp;
+      n.x = Math.max(48, Math.min(W - 48, n.x));
+      n.y = Math.max(42, Math.min(H - 42, n.y));
+    }
+  }
+
+  // Fit-to-viewBox: rescale + recenter the simulated layout to fill the SVG
+  // with consistent margin, regardless of how tight or loose the cluster
+  // ended up. Keeps the same topology, just removes empty space.
+  if (nodes.length >= 2) {
+    const margin = 56;
+    const labelPad = 18;  // extra room below for the label text under each node
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const n of nodes) {
+      if (n.x < minX) minX = n.x;
+      if (n.x > maxX) maxX = n.x;
+      if (n.y < minY) minY = n.y;
+      if (n.y > maxY) maxY = n.y;
+    }
+    const dx = Math.max(1, maxX - minX);
+    const dy = Math.max(1, maxY - minY);
+    const availW = W - 2 * margin;
+    const availH = H - 2 * margin - labelPad;
+    // Cap upscaling so small graphs (1-3 nodes) do not balloon into giant blobs.
+    const scale = Math.min(availW / dx, availH / dy, 2.2);
+    const offsetX = (W - dx * scale) / 2 - minX * scale;
+    const offsetY = (H - dy * scale - labelPad) / 2 - minY * scale;
+    for (const n of nodes) {
+      n.x = n.x * scale + offsetX;
+      n.y = n.y * scale + offsetY;
+    }
+  } else if (nodes.length === 1) {
+    nodes[0].x = W / 2;
+    nodes[0].y = H / 2;
+  }
+
+  GRAPH_STATE.nodes = nodes;
+  GRAPH_STATE.edges = edges;
+  GRAPH_STATE.laid_out = true;
+}
+
+function renderGraph(force = false) {
+  const svg = document.getElementById('graph-svg');
+  const empty = document.getElementById('graph-empty');
+  const hint = document.getElementById('graph-hint');
+  svg.innerHTML = '';
+  empty.classList.remove('show');
+
+  if (!DATA.graph || DATA.graph.nodes.length === 0) {
+    empty.textContent = 'This corpus has no notes to graph yet.';
+    empty.classList.add('show');
+    hint.textContent = '';
+    return;
+  }
+  layoutGraph(force);
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const idx = new Map(GRAPH_STATE.nodes.map((n, i) => [n.id, i]));
+
+  // Edges
+  const edgeG = document.createElementNS(SVG_NS, 'g');
+  edgeG.setAttribute('class', 'edges');
+  for (const e of GRAPH_STATE.edges) {
+    const ai = idx.get(e.from), bi = idx.get(e.to);
+    if (ai == null || bi == null) continue;
+    const a = GRAPH_STATE.nodes[ai], b = GRAPH_STATE.nodes[bi];
+    const line = document.createElementNS(SVG_NS, 'line');
+    line.setAttribute('x1', a.x); line.setAttribute('y1', a.y);
+    line.setAttribute('x2', b.x); line.setAttribute('y2', b.y);
+    line.setAttribute('class', 'edge edge-' + (e.kind || 'wikilink'));
+    line.dataset.from = e.from;
+    line.dataset.to = e.to;
+    edgeG.appendChild(line);
+  }
+  svg.appendChild(edgeG);
+
+  // Adjacency for hover dimming
+  const adj = new Map();
+  for (const e of GRAPH_STATE.edges) {
+    if (!adj.has(e.from)) adj.set(e.from, new Set());
+    if (!adj.has(e.to)) adj.set(e.to, new Set());
+    adj.get(e.from).add(e.to);
+    adj.get(e.to).add(e.from);
+  }
+
+  // Nodes
+  const nodeG = document.createElementNS(SVG_NS, 'g');
+  nodeG.setAttribute('class', 'nodes');
+  for (const n of GRAPH_STATE.nodes) {
+    const g = document.createElementNS(SVG_NS, 'g');
+    const clickable = !!n.github_url;
+    g.setAttribute('class', 'node node-' + (n.kind || 'note') + (clickable ? ' clickable' : ''));
+    g.setAttribute('transform', `translate(${n.x.toFixed(2)},${n.y.toFixed(2)})`);
+    g.dataset.id = n.id;
+    const r = 5 + Math.min(12, Math.sqrt(Math.max(1, n.degree)) * 3);
+    const circle = document.createElementNS(SVG_NS, 'circle');
+    circle.setAttribute('r', r);
+    g.appendChild(circle);
+    // Native title for accessibility / quick tooltip
+    const titleEl = document.createElementNS(SVG_NS, 'title');
+    titleEl.textContent = n.label + ' — ' + (n.rel_path || '') + (clickable ? '\nClick to open on GitHub' : '');
+    g.appendChild(titleEl);
+    // Label (truncated)
+    const label = document.createElementNS(SVG_NS, 'text');
+    label.setAttribute('class', 'node-label');
+    label.setAttribute('x', 0);
+    label.setAttribute('y', r + 12);
+    label.setAttribute('text-anchor', 'middle');
+    const maxLen = 28;
+    label.textContent = n.label.length > maxLen ? n.label.slice(0, maxLen - 1) + '…' : n.label;
+    g.appendChild(label);
+    // Interactions
+    g.addEventListener('mouseenter', () => onGraphNodeEnter(n, nodeG, edgeG, adj, hint));
+    g.addEventListener('mouseleave', () => onGraphNodeLeave(nodeG, edgeG, hint));
+    if (clickable) {
+      g.addEventListener('click', () => window.open(n.github_url, '_blank', 'noopener'));
+    }
+    nodeG.appendChild(g);
+  }
+  svg.appendChild(nodeG);
+
+  hint.innerHTML = `<span class="gh-title">${GRAPH_STATE.nodes.length}</span> notes · <span class="gh-title">${GRAPH_STATE.edges.length}</span> edges · hover a node to focus its neighbors, click to open on GitHub.`;
+}
+
+function onGraphNodeEnter(node, nodeG, edgeG, adj, hint) {
+  const id = node.id;
+  const neighbors = adj.get(id) || new Set();
+  for (const child of nodeG.children) {
+    const nid = child.dataset.id;
+    if (nid === id) child.classList.add('hover');
+    else if (!neighbors.has(nid)) child.classList.add('dim');
+  }
+  for (const child of edgeG.children) {
+    const f = child.dataset.from, t = child.dataset.to;
+    if (f === id || t === id) child.classList.add('active');
+    else child.classList.add('dim');
+  }
+  const repo = node.github_url
+    ? ` · <a href="${node.github_url}" target="_blank" rel="noopener">open on GitHub →</a>`
+    : '';
+  hint.innerHTML =
+    `<span class="gh-title">${escapeHtml(node.label)}</span> ` +
+    `<span style="color: var(--fg-muted)">(${node.kind})</span><br>` +
+    `<span class="gh-path">${escapeHtml(node.rel_path || '')}</span>${repo}`;
+}
+
+function onGraphNodeLeave(nodeG, edgeG, hint) {
+  for (const child of nodeG.children) { child.classList.remove('hover'); child.classList.remove('dim'); }
+  for (const child of edgeG.children) { child.classList.remove('active'); child.classList.remove('dim'); }
+  hint.innerHTML = `<span class="gh-title">${GRAPH_STATE.nodes.length}</span> notes · <span class="gh-title">${GRAPH_STATE.edges.length}</span> edges · hover a node to focus its neighbors, click to open on GitHub.`;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ---------- search + tag filter ----------
+function renderTagFilter() {
+  const host = $('tag-filter');
+  host.innerHTML = '';
+  for (const t of DATA.tags) {
+    const chip = el('button', {
+      class: 'chip' + (STATE.activeTags.has(t.tag) ? ' active' : ''),
+      onclick: () => toggleTagFilter(t.tag),
+    }, `${t.tag} · ${t.count}`);
+    host.appendChild(chip);
+  }
+}
+
+function toggleTagFilter(tag) {
+  if (STATE.activeTags.has(tag)) STATE.activeTags.delete(tag);
+  else STATE.activeTags.add(tag);
+  renderTagFilter();
+  renderAllFilterable();
+}
+
+function onSearchInput() {
+  STATE.search = $('search').value.toLowerCase().trim();
+  renderAllFilterable();
+}
+
+function clearFilters() {
+  STATE.activeTags.clear();
+  STATE.search = '';
+  $('search').value = '';
+  renderTagFilter();
+  renderAllFilterable();
+}
+
+function filterBySearch(items, textFn) {
+  return items.filter(item => {
+    if (!STATE.search) return true;
+    const hay = textFn(item).toLowerCase();
+    return hay.includes(STATE.search);
+  });
+}
+
+function filterByTagsAndSearch(items, textFn, tagsFn) {
+  return items.filter(item => {
+    const tags = tagsFn ? tagsFn(item) : (item.tags || []);
+    if (STATE.activeTags.size > 0 && !Array.from(STATE.activeTags).every(t => tags.includes(t))) return false;
+    if (STATE.search) {
+      const hay = textFn(item).toLowerCase();
+      if (!hay.includes(STATE.search)) return false;
+    }
+    return true;
+  });
+}
+
+function renderAllFilterable() {
+  renderConcepts();
+  renderNotes();
+  renderQuestions();
+}
+
+// ---------- study mode ----------
+function loadKnownSet() {
+  try { return new Set(JSON.parse(localStorage.getItem(STATE.pageKey + ':known') || '[]')); }
+  catch { return new Set(); }
+}
+function saveKnownSet(s) { localStorage.setItem(STATE.pageKey + ':known', JSON.stringify(Array.from(s))); }
+function loadUnknownSet() {
+  try { return new Set(JSON.parse(localStorage.getItem(STATE.pageKey + ':unknown') || '[]')); }
+  catch { return new Set(); }
+}
+function saveUnknownSet(s) { localStorage.setItem(STATE.pageKey + ':unknown', JSON.stringify(Array.from(s))); }
+
+function cardKey(c) { return (c.front || '') + '::' + (c.source_note_id || ''); }
+
+function renderFlashcard() {
+  const card = $('flashcard');
+  const front = $('flash-front');
+  const back = $('flash-back');
+  const prog = $('flash-progress');
+  const summary = $('flash-summary');
+  const kindLabel = $('flash-kind');
+  if (!STATE.cardOrder.length) {
+    front.textContent = 'No flashcards available. Add concept/entity notes with a summary, or sections titled "Definition", "Examples", or "Questions".';
+    back.innerHTML = '';
+    kindLabel.textContent = '';
+    card.classList.add('collapsed');
+    prog.textContent = '';
+    summary.innerHTML = '';
+    return;
+  }
+  const idx = STATE.cardIndex % STATE.cardOrder.length;
+  const c = STATE.cardOrder[idx];
+  card.classList.remove('collapsed', 'known', 'unknown');
+  const known = loadKnownSet();
+  const unknown = loadUnknownSet();
+  if (known.has(cardKey(c))) card.classList.add('known');
+  if (unknown.has(cardKey(c))) card.classList.add('unknown');
+  kindLabel.textContent = c.kind || 'card';
+  front.innerHTML = renderInline(c.front);
+  back.innerHTML = c.back_html || '<em>No answer in source notes — open the source to think through it.</em>';
+  const ref = renderSourceRef({
+    title: c.source_note_title,
+    rel_path: c.rel_path,
+    frontmatter: {source_paths: [], source_urls: []},
+  });
+  back.appendChild(ref);
+  if (STATE.cardShown === 'back') back.classList.remove('hidden');
+  else back.classList.add('hidden');
+  prog.textContent = `Card ${idx + 1} of ${STATE.cardOrder.length}`;
+  summary.innerHTML = '';
+  summary.appendChild(el('span', null, 'Known ', el('strong', null, String(known.size))));
+  summary.appendChild(el('span', null, 'Still learning ', el('strong', null, String(unknown.size))));
+  summary.appendChild(el('span', null, 'Remaining ', el('strong', null, String(Math.max(0, STATE.cardOrder.length - known.size)))));
+}
+
+function renderInline(text) {
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  let s = esc(text);
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  return s;
+}
+
+function flipCard() {
+  STATE.cardShown = STATE.cardShown === 'back' ? 'front' : 'back';
+  renderFlashcard();
+}
+function nextCard() {
+  if (!STATE.cardOrder.length) return;
+  STATE.cardIndex = (STATE.cardIndex + 1) % STATE.cardOrder.length;
+  STATE.cardShown = 'front';
+  renderFlashcard();
+}
+function prevCard() {
+  if (!STATE.cardOrder.length) return;
+  STATE.cardIndex = (STATE.cardIndex - 1 + STATE.cardOrder.length) % STATE.cardOrder.length;
+  STATE.cardShown = 'front';
+  renderFlashcard();
+}
+function markCard(kind) {
+  if (!STATE.cardOrder.length) return;
+  const c = STATE.cardOrder[STATE.cardIndex % STATE.cardOrder.length];
+  const key = cardKey(c);
+  const known = loadKnownSet();
+  const unknown = loadUnknownSet();
+  if (kind === 'known') { known.add(key); unknown.delete(key); }
+  else { unknown.add(key); known.delete(key); }
+  saveKnownSet(known); saveUnknownSet(unknown);
+  nextCard();
+}
+function shuffleCards() {
+  for (let i = STATE.cardOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [STATE.cardOrder[i], STATE.cardOrder[j]] = [STATE.cardOrder[j], STATE.cardOrder[i]];
+  }
+  STATE.cardIndex = 0;
+  STATE.cardShown = 'front';
+  renderFlashcard();
+}
+function resetStudy() {
+  if (!confirm('Reset all known/unknown flashcard marks for this page?')) return;
+  localStorage.removeItem(STATE.pageKey + ':known');
+  localStorage.removeItem(STATE.pageKey + ':unknown');
+  renderFlashcard();
+}
+
+// ---------- keyboard ----------
+function onKeydown(e) {
+  if (STATE.tab !== 'study') return;
+  if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  switch (e.key) {
+    case ' ':
+    case 'Enter':
+      e.preventDefault(); flipCard(); break;
+    case 'ArrowRight':
+    case 'l':
+      e.preventDefault(); nextCard(); break;
+    case 'ArrowLeft':
+    case 'h':
+      e.preventDefault(); prevCard(); break;
+    case '1':
+      e.preventDefault(); markCard('unknown'); break;
+    case '2':
+      e.preventDefault(); markCard('known'); break;
+  }
+}
+
+// ---------- theme ----------
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('iwv:theme', next);
+}
+function applyStoredTheme() {
+  const t = localStorage.getItem('iwv:theme');
+  if (t) document.documentElement.setAttribute('data-theme', t);
+}
+
+// ---------- init ----------
+function init() {
+  applyStoredTheme();
+  renderHeader();
+  renderSidebarNotes();
+  renderTagFilter();
+  renderOverview();
+  renderAllFilterable();
+  STATE.cardOrder = DATA.flashcards.slice();
+  renderFlashcard();
+  // Pre-build the graph so the first visit to Connections is instant.
+  renderGraph();
+  document.addEventListener('keydown', onKeydown);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
